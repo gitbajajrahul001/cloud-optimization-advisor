@@ -1,0 +1,32 @@
+#### Learning-Step-1 #####
+
+# services:
+#   advisor:
+#     image: cloud-opti-advisor:latest
+#     container_name: cloud-optimization-advisor
+
+#### Learning-Step-2 (added Volumes) #####
+# services:
+#   advisor:
+#     build: .
+#     image: cloud-opti-advisor:latest
+#     container_name: cloud-opti-advisor
+
+#     volumes:
+#       - ./config:/app/config
+
+#### Learning-Step-3 (added docker networking ) #####
+
+services:
+  advisor:
+    build: .
+    image: cloud-opti-advisor:latest
+    container_name: cloud-opti-advisor
+
+    volumes:
+      - ./config:/app/config
+
+  alpine:
+    image: alpine:latest
+    container_name: alpine-test
+    command: sleep infinity

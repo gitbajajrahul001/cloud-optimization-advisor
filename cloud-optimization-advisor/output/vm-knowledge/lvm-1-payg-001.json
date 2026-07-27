@@ -1,11 +1,11 @@
 {
     "execution": {
-        "execution_id": "51ef7d6e-a6c6-4841-83e8-ae4df60a6208",
-        "generated_at": "2026-07-24T10:59:33.830632+00:00",
+        "execution_id": "dbf2efa7-caf7-4758-8e2b-a28a18984983",
+        "generated_at": "2026-07-27T08:01:51.625888+00:00",
         "policy_version": "1.0"
     },
     "inventory": {
-        "resource_id": "/subscriptions/1bd99c72-ce0d-4c04-aab6-de58ef8fda86/resourceGroups/rg-payg-001/providers/Microsoft.Compute/virtualMachines/lvm-1-payg-001",
+        "resource_id": "/subscriptions/1bd99c72-ce0d-4c04-aab6-de58ef8fda86/resourceGroups/RG-PAYG-001/providers/Microsoft.Compute/virtualMachines/LVM-1-PAYG-001",
         "resource_name": "lvm-1-payg-001",
         "resource_type": "Microsoft.Compute/virtualMachines",
         "subscription_id": "1bd99c72-ce0d-4c04-aab6-de58ef8fda86",
@@ -13,14 +13,14 @@
         "location": "centralindia",
         "current_sku": "Standard_D2as_v4",
         "operating_system": "Linux",
-        "power_state": "VM deallocated"
+        "power_state": "VM running"
     },
     "metadata": {
         "owner": "bajajrahul001@gmail.com"
     },
     "observability": {
-        "sample_count": 22,
-        "cpu_average_percent": 0.57,
+        "sample_count": 25,
+        "cpu_average_percent": 0.6,
         "memory_average_percent": 6.01
     },
     "analysis": {
@@ -32,7 +32,7 @@
             "reasons": [
                 {
                     "category": "CPU",
-                    "message": "Average CPU utilization (0.57%) is below the configured downsize threshold (4%)."
+                    "message": "Average CPU utilization (0.60%) is below the configured downsize threshold (4%)."
                 },
                 {
                     "category": "Memory",
