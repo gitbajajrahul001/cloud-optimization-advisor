@@ -1,7 +1,7 @@
 {
     "execution": {
-        "execution_id": "662be6f0-4851-46b4-92e4-c6f4dd5ca3d0",
-        "generated_at": "2026-07-28T09:53:47.371617+00:00",
+        "execution_id": "793a1f11-14f4-4f23-ace9-04edc5b6e923",
+        "generated_at": "2026-07-28T16:54:55.352939+00:00",
         "policy_version": "1.0"
     },
     "inventory": {
@@ -20,7 +20,7 @@
     },
     "observability": {
         "sample_count": 36,
-        "cpu_average_percent": 1.16,
+        "cpu_average_percent": 1.15,
         "memory_average_percent": 17.28
     },
     "analysis": {
@@ -32,7 +32,7 @@
             "reasons": [
                 {
                     "category": "CPU",
-                    "message": "Average CPU utilization (1.16%) is below the configured downsize threshold (4%)."
+                    "message": "Average CPU utilization (1.15%) is below the configured downsize threshold (4%)."
                 },
                 {
                     "category": "Memory",
