@@ -1,11 +1,11 @@
 {
     "execution": {
-        "execution_id": "51ef7d6e-a6c6-4841-83e8-ae4df60a6208",
-        "generated_at": "2026-07-24T10:59:33.830632+00:00",
+        "execution_id": "692458bd-5718-4fc1-9d74-c170145a1274",
+        "generated_at": "2026-07-28T09:53:44.029966+00:00",
         "policy_version": "1.0"
     },
     "inventory": {
-        "resource_id": "/subscriptions/1bd99c72-ce0d-4c04-aab6-de58ef8fda86/resourceGroups/rg-payg-001/providers/Microsoft.Compute/virtualMachines/lvm-1-payg-001",
+        "resource_id": "/subscriptions/1bd99c72-ce0d-4c04-aab6-de58ef8fda86/resourceGroups/RG-PAYG-001/providers/Microsoft.Compute/virtualMachines/LVM-1-PAYG-001",
         "resource_name": "lvm-1-payg-001",
         "resource_type": "Microsoft.Compute/virtualMachines",
         "subscription_id": "1bd99c72-ce0d-4c04-aab6-de58ef8fda86",
@@ -19,9 +19,9 @@
         "owner": "bajajrahul001@gmail.com"
     },
     "observability": {
-        "sample_count": 22,
-        "cpu_average_percent": 0.57,
-        "memory_average_percent": 6.01
+        "sample_count": 36,
+        "cpu_average_percent": 0.58,
+        "memory_average_percent": 5.99
     },
     "analysis": {
         "recommendation": {
@@ -32,11 +32,11 @@
             "reasons": [
                 {
                     "category": "CPU",
-                    "message": "Average CPU utilization (0.57%) is below the configured downsize threshold (4%)."
+                    "message": "Average CPU utilization (0.58%) is below the configured downsize threshold (4%)."
                 },
                 {
                     "category": "Memory",
-                    "message": "Average memory utilization (6.01%) is below the configured downsize threshold (70%)."
+                    "message": "Average memory utilization (5.99%) is below the configured downsize threshold (70%)."
                 },
                 {
                     "category": "Recommendation",

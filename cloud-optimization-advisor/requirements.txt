@@ -11,3 +11,6 @@ requests
 PyYAML
 pydantic
 rich
+
+fastapi
+uvicorn[standard]
