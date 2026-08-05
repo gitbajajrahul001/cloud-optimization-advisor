@@ -1,3 +1,5 @@
+from multiprocessing import context
+
 from rich.console import Console
 
 from app.config.configuration_loader import ConfigurationLoader
@@ -76,6 +78,14 @@ from app.core.constants import KnowledgeLevels
 
 from app.aggregation.aggregation_engine import (
     AggregationEngine,
+)
+
+from app.models.optimization_summary import (
+    OptimizationSummary,
+)
+
+from app.recommendation.recommendation_action import (
+    RecommendationAction,
 )
 
 class OptimizationService:
@@ -644,6 +654,55 @@ class OptimizationService:
             KnowledgeLevels.ENTERPRISE,
         )
     
+    def summarize_results(self, context):
+
+        reports = context["reports"]
+
+        summary = OptimizationSummary(
+
+            virtual_machines_analyzed=len(reports),
+
+            recommendations_generated=len(reports),
+
+            keep_current_size=0,
+
+            resize_recommended=0,
+
+            policy_compliant=0,
+
+            policy_non_compliant=0,
+
+            estimated_monthly_savings=0,
+
+            estimated_yearly_savings=0,
+        )
+
+        for report in reports:
+
+            if report.analysis.current_vm_is_policy_compliant:
+                summary.policy_compliant += 1
+            else:
+                summary.policy_non_compliant += 1
+
+            if (
+                report.analysis.final_recommendation
+                == RecommendationAction.KEEP_CURRENT_SIZE
+            ):
+                summary.keep_current_size += 1
+            else:
+                summary.resize_recommended += 1
+
+            summary.estimated_monthly_savings += (
+                report.cost_analysis.monthly_savings
+            )
+
+            summary.estimated_yearly_savings += (
+                report.cost_analysis.yearly_savings
+            )
+
+        context["summary"] = summary
+    
+    
     def optimize(self):
 
         context = self.load_configuration()
@@ -654,7 +713,10 @@ class OptimizationService:
         
         self.optimize_virtual_machines(context)
         
-        self.aggregate_results(context)
+        if context["reports"]:
+            self.aggregate_results(context)
+        
+        self.summarize_results(context)
         
         return context
 
