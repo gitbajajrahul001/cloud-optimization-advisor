@@ -1,0 +1,43 @@
+uvicorn app.api.app:app --reload
+http://127.0.0.1:8000/docs
+
+**Build Docker Image:**
+
+- docker build --no-cache -t cloud-optimization-advisor:latest .
+
+- docker build --platform linux/amd64 -t cloud-optimization-advisor:v1 .
+
+**Verify the image exists**
+
+- docker images
+
+**Run the container**
+
+- docker run --rm -p 8000:8000 cloud-optimization-advisor:v1
+
+**Find ACR Name**
+
+- az acr list --output table
+
+**Login to ACR**
+
+- az acr login --name caoacr-a9bpefe0b3esh9aq.azurecr.io
+
+**Tag the image**
+
+- docker tag cloud-optimization-advisor:latest caoacr-a9bpefe0b3esh9aq.azurecr.io/cloud-optimization-advisor:v1
+
+**Push to ACR**
+
+- docker push caoacr-a9bpefe0b3esh9aq.azurecr.io/cloud-optimization-advisor:v1
+
+**Verify if Pushed to ACR**
+
+- az acr repository list \
+    --name caoacr \
+    --output table
+
+**Check if you already have an App Service Plan/Linux Web App**
+
+- az appservice plan list --output table
+- az webapp list --output table

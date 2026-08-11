@@ -1,0 +1,29 @@
+azure:
+
+  tenant_id: "a1fc66b2-0613-42f5-a738-1f1e8a62bce0"
+
+  client_id: "a09be816-09e6-482d-8e97-8d83c1aec034"
+
+  client_secret: "r5n8Q~5Mr6pPaAPufVh7Y.H.rM6Jef-bRO9vUajP"
+
+log_analytics:
+  workspace_id: "329d630c-30de-4fc1-bde7-6d04a6857e42"
+
+storage:
+  account_name: stpayg001
+
+  containers:
+    vm: vm-knowledge-payg-001
+    resource_group: rg-knowledge-payg-001
+    subscription: sub-knowledge-payg-001
+    enterprise: estate-knowledge-payg-001
+
+observation_window: 30
+
+worker_threads: 20
+
+cache_minutes: 5
+
+logging:
+
+  level: INFO

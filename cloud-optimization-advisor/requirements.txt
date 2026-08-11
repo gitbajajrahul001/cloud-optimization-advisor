@@ -9,8 +9,8 @@ azure-storage-blob
 
 requests
 PyYAML
-pydantic
+pydantic>=2.0
 rich
 
-fastapi
-uvicorn[standard]
+fastapi>=0.116
+uvicorn[standard]>=0.35

@@ -1,0 +1,127 @@
+{
+    "execution": {
+        "execution_id": "793a1f11-14f4-4f23-ace9-04edc5b6e923",
+        "generated_at": "2026-07-28T16:54:55.352939+00:00",
+        "policy_version": "1.0"
+    },
+    "inventory": {
+        "resource_id": "/subscriptions/1bd99c72-ce0d-4c04-aab6-de58ef8fda86/resourceGroups/RG-PAYG-001/providers/Microsoft.Compute/virtualMachines/WVM-1-PAYG-001",
+        "resource_name": "wvm-1-payg-001",
+        "resource_type": "Microsoft.Compute/virtualMachines",
+        "subscription_id": "1bd99c72-ce0d-4c04-aab6-de58ef8fda86",
+        "resource_group": "rg-payg-001",
+        "location": "centralindia",
+        "current_sku": "Standard_D2as_v4",
+        "operating_system": "Windows",
+        "power_state": "VM deallocated"
+    },
+    "metadata": {
+        "owner": "bajajrahul001@gmail.com"
+    },
+    "observability": {
+        "sample_count": 36,
+        "cpu_average_percent": 1.15,
+        "memory_average_percent": 17.28
+    },
+    "analysis": {
+        "recommendation": {
+            "pre_validation": "Downsize",
+            "post_validation": "Keep Current Size",
+            "confidence": "High",
+            "recommended_sku": "Standard_D2s_v5",
+            "reasons": [
+                {
+                    "category": "CPU",
+                    "message": "Average CPU utilization (1.15%) is below the configured downsize threshold (4%)."
+                },
+                {
+                    "category": "Memory",
+                    "message": "Average memory utilization (17.28%) is below the configured downsize threshold (70%)."
+                },
+                {
+                    "category": "Recommendation",
+                    "message": "The virtual machine qualifies for downsizing."
+                }
+            ]
+        },
+        "validation": {
+            "passed": true,
+            "candidate_evaluations": [
+                {
+                    "candidate_sku": "Standard_D2s_v5",
+                    "passed": true,
+                    "summary": {
+                        "passed": true,
+                        "results": [
+                            {
+                                "domain": "Storage",
+                                "rule": "Maximum Data Disks",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Candidate supports 4 data disks."
+                            },
+                            {
+                                "domain": "Storage",
+                                "rule": "Premium Storage",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Current VM does not require Premium SSD."
+                            },
+                            {
+                                "domain": "Storage",
+                                "rule": "Ultra SSD",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Current VM does not require Ultra SSD."
+                            },
+                            {
+                                "domain": "Network",
+                                "rule": "Accelerated Networking",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Current VM does not require Accelerated Networking."
+                            },
+                            {
+                                "domain": "Network",
+                                "rule": "Maximum Network Interfaces",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Candidate supports 2 network interface(s)."
+                            },
+                            {
+                                "domain": "Platform",
+                                "rule": "Hyper-V Generation",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Current VM does not require a specific Hyper-V generation."
+                            },
+                            {
+                                "domain": "Platform",
+                                "rule": "CPU Architecture",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Current VM does not require a specific CPU architecture."
+                            },
+                            {
+                                "domain": "Platform",
+                                "rule": "Ephemeral OS Disk",
+                                "passed": true,
+                                "blocker": false,
+                                "message": "Current VM does not require an Ephemeral OS Disk."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "cost": {
+            "currency": "USD",
+            "current_hourly_cost": 0.0622,
+            "recommended_hourly_cost": 0.035666,
+            "current_monthly_cost": 45.406,
+            "recommended_monthly_cost": 26.03618,
+            "monthly_savings": 19.369819999999997,
+            "annual_savings": 232.43783999999997
+        }
+    }
+}

@@ -1,0 +1,49 @@
+=============
+Average RAM usage
+=============
+
+Perf
+| where CounterName == "% Committed Bytes In Use"
+| summarize AvgRAM = avg(CounterValue) by Computer
+
+=============
+Peak RAM usage
+=============
+
+Perf
+| where CounterName == "% Committed Bytes In Use"
+| summarize PeakRAM = max(CounterValue) by Computer
+
+=============
+95th percentile RAM
+=============
+
+Perf
+| where CounterName == "% Committed Bytes In Use"
+| summarize P95RAM = percentile(CounterValue, 95) by Computer
+
+
+
+=============
+Average RAM usage-LINUX
+=============
+
+Perf
+| where ObjectName == "Memory" and CounterName == "% Used Memory"
+| summarize AvgRAM = avg(CounterValue) by Computer
+
+=============
+Peak RAM usage-LINUX
+=============
+
+Perf
+| where ObjectName == "Memory" and CounterName == "% Used Memory"
+| summarize PeakRAM = max(CounterValue) by Computer
+
+=============
+95th percentile RAM-LINUX
+=============
+
+Perf
+| where ObjectName == "Memory" and CounterName == "% Used Memory"
+| summarize P95RAM = percentile(CounterValue, 95) by Computer

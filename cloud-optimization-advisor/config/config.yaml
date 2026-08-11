@@ -2,9 +2,9 @@ azure:
 
   tenant_id: "a1fc66b2-0613-42f5-a738-1f1e8a62bce0"
 
-  client_id: "85ad9fcd-6b46-4a41-aa2d-2a84d917bf0a"
+  client_id: "a09be816-09e6-482d-8e97-8d83c1aec034"
 
-  client_secret: "IXh8Q~eaBIRmVi5AYe4bpdzK6io93lNa4OAFpc-v"
+  client_secret: "r5n8Q~5Mr6pPaAPufVh7Y.H.rM6Jef-bRO9vUajP"
 
 log_analytics:
   workspace_id: "329d630c-30de-4fc1-bde7-6d04a6857e42"
